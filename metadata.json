@@ -1,0 +1,5 @@
+{
+  "name": "Hello World",
+  "description": "A clean Next.js and TypeScript Hello World website configured for static export and automated GitHub Pages deployment.",
+  "requestFramePermissions": []
+}
