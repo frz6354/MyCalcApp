@@ -29,10 +29,10 @@ git init
 git add .
 git commit -m "Initial Next.js Hello World site"
 git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
+git remote add origin https://github.com/frz6354/<your-repo>.git
 git push -u origin main
 ```
 
 3. In your GitHub repository, go to **Settings → Pages**.
 4. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-5. The included workflow (`.github/workflows/deploy.yml`) will automatically build and deploy your site to `https://<your-username>.github.io/<your-repo>/` (or `https://<your-username>.github.io/` for a root user site).
+5. The included workflow (`.github/workflows/deploy.yml`) will automatically build and deploy your site to `https://frz6354.github.io/<your-repo>/` (or `https://frz6354.github.io/` for a root user site).

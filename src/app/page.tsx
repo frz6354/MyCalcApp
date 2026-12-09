@@ -168,7 +168,24 @@ export default function HomePage() {
               Hello World
             </span>
             <span aria-hidden="true">·</span>
-            <span>Built with Next.js &amp; TypeScript for GitHub Pages</span>
+            <a
+              href={
+                process.env.NEXT_PUBLIC_BASE_PATH === undefined
+                  ? "https://frz6354.github.io/hello-world-nextjs/"
+                  : process.env.NEXT_PUBLIC_BASE_PATH === ""
+                    ? "https://frz6354.github.io/"
+                    : `https://frz6354.github.io${process.env.NEXT_PUBLIC_BASE_PATH}/`
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs text-blue-700 hover:underline"
+            >
+              {process.env.NEXT_PUBLIC_BASE_PATH === undefined
+                ? "frz6354.github.io/hello-world-nextjs"
+                : process.env.NEXT_PUBLIC_BASE_PATH === ""
+                  ? "frz6354.github.io"
+                  : `frz6354.github.io${process.env.NEXT_PUBLIC_BASE_PATH}`}
+            </a>
           </div>
 
           <div className="flex items-center gap-6 text-xs font-medium text-zinc-500">

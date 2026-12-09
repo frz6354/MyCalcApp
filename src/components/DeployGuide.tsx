@@ -4,13 +4,19 @@ import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 
 export function DeployGuide() {
-  const [username, setUsername] = useState<string>("your-username");
-  const [repoName, setRepoName] = useState<string>("hello-world-nextjs");
-  const [isUserSite, setIsUserSite] = useState<boolean>(false);
+  const defaultBasePath = process.env.NEXT_PUBLIC_BASE_PATH;
+  const initialRepo =
+    defaultBasePath && defaultBasePath.startsWith("/")
+      ? defaultBasePath.slice(1)
+      : "hello-world-nextjs";
+
+  const [username, setUsername] = useState<string>("frz6354");
+  const [repoName, setRepoName] = useState<string>(initialRepo);
+  const [isUserSite, setIsUserSite] = useState<boolean>(defaultBasePath === "");
   const [copiedBlock, setCopiedBlock] = useState<string | null>(null);
 
   const cleanUser =
-    username.trim().replace(/[^a-zA-Z0-9-]/g, "") || "your-username";
+    username.trim().replace(/[^a-zA-Z0-9-]/g, "") || "frz6354";
   const cleanRepo = isUserSite
     ? `${cleanUser}.github.io`
     : repoName.trim().replace(/[^a-zA-Z0-9._-]/g, "") || "hello-world-nextjs";
@@ -68,7 +74,7 @@ npm run build
                   type="text"
                   value={username}
                   onChange={(event) => setUsername(event.target.value)}
-                  placeholder="your-username"
+                  placeholder="frz6354"
                   className="w-full px-3.5 py-2 text-sm bg-white text-zinc-950 border border-zinc-200 rounded-lg focus:outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-700/15 transition-colors font-mono"
                 />
               </div>
@@ -123,10 +129,15 @@ npm run build
               )}
 
               <div className="pt-4 border-t border-zinc-100 space-y-1">
-                <p className="text-xs text-zinc-500">Target Deployment URL</p>
-                <p className="font-mono text-sm font-medium text-blue-700 break-all">
+                <p className="text-xs text-zinc-500">Website URL</p>
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block font-mono text-sm font-medium text-blue-700 hover:underline break-all"
+                >
                   {liveUrl}
-                </p>
+                </a>
               </div>
             </div>
           </div>
