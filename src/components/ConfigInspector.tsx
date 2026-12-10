@@ -26,8 +26,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  basePath,
-  assetPrefix: basePath || undefined,
+  ...(basePath ? { basePath } : {}),
 };
 
 export default nextConfig;`,
@@ -36,12 +35,12 @@ export default nextConfig;`,
     id: "workflow",
     filename: ".github/workflows/deploy.yml",
     summary:
-      "Builds the static bundle on every push to main, computes the repository basePath automatically, and publishes ./out via GitHub Actions.",
+      "Builds the static bundle on every push to main or master, uses configure-pages base_path automatically, and publishes ./out via GitHub Actions.",
     code: `name: Deploy Next.js site to GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "master"]
   workflow_dispatch:
 
 permissions:
@@ -57,13 +56,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
-      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/configure-pages@v5
         with:
-          static_site_generator: next
-      - run: npm ci || npm install
+          enablement: true
+      - run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
       - name: Build static export
+        env:
+          NEXT_PUBLIC_BASE_PATH: \${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: \${{ steps.pages.outputs.base_url }}
         run: npm run build
+      - run: touch ./out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./out

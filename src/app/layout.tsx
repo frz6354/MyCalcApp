@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH;
-const siteUrl =
-  basePath === undefined
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (basePath === undefined
     ? "https://frz6354.github.io/hello-world-nextjs/"
     : basePath === ""
       ? "https://frz6354.github.io/"
-      : `https://frz6354.github.io${basePath}/`;
+      : `https://frz6354.github.io${basePath}/`);
+const siteUrl = rawSiteUrl.endsWith("/") ? rawSiteUrl : `${rawSiteUrl}/`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://frz6354.github.io"),

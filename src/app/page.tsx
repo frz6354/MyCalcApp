@@ -170,21 +170,25 @@ export default function HomePage() {
             <span aria-hidden="true">·</span>
             <a
               href={
-                process.env.NEXT_PUBLIC_BASE_PATH === undefined
+                process.env.NEXT_PUBLIC_SITE_URL ||
+                (process.env.NEXT_PUBLIC_BASE_PATH === undefined
                   ? "https://frz6354.github.io/hello-world-nextjs/"
                   : process.env.NEXT_PUBLIC_BASE_PATH === ""
                     ? "https://frz6354.github.io/"
-                    : `https://frz6354.github.io${process.env.NEXT_PUBLIC_BASE_PATH}/`
+                    : `https://frz6354.github.io${process.env.NEXT_PUBLIC_BASE_PATH}/`)
               }
               target="_blank"
               rel="noopener noreferrer"
               className="font-mono text-xs text-blue-700 hover:underline"
             >
-              {process.env.NEXT_PUBLIC_BASE_PATH === undefined
-                ? "frz6354.github.io/hello-world-nextjs"
-                : process.env.NEXT_PUBLIC_BASE_PATH === ""
-                  ? "frz6354.github.io"
-                  : `frz6354.github.io${process.env.NEXT_PUBLIC_BASE_PATH}`}
+              {(
+                process.env.NEXT_PUBLIC_SITE_URL ||
+                (process.env.NEXT_PUBLIC_BASE_PATH === undefined
+                  ? "https://frz6354.github.io/hello-world-nextjs"
+                  : process.env.NEXT_PUBLIC_BASE_PATH === ""
+                    ? "https://frz6354.github.io"
+                    : `https://frz6354.github.io${process.env.NEXT_PUBLIC_BASE_PATH}`)
+              ).replace(/^https?:\/\//, "")}
             </a>
           </div>
 
