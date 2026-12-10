@@ -13,16 +13,16 @@ const siteUrl = rawSiteUrl.endsWith("/") ? rawSiteUrl : `${rawSiteUrl}/`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://frz6354.github.io"),
-  title: "Hello World",
+  title: "Land Price Calculator",
   description:
-    "A clean Next.js and TypeScript Hello World website configured for static export and automated GitHub Pages deployment.",
+    "Simple, mobile-first land price calculator to set a base plot rate and instantly calculate custom land area prices.",
   alternates: {
     canonical: siteUrl,
   },
   openGraph: {
-    title: "Hello World",
+    title: "Land Price Calculator",
     description:
-      "A clean Next.js and TypeScript Hello World website configured for static export and automated GitHub Pages deployment.",
+      "Simple, mobile-first land price calculator to set a base plot rate and instantly calculate custom land area prices.",
     url: siteUrl,
     type: "website",
   },
@@ -34,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -44,10 +44,13 @@ export default function RootLayout({
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         />
       </head>
-      <body className="min-h-screen bg-[#FAFAFA] text-zinc-950 font-sans selection:bg-blue-700 selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-[#F4F5F7] text-slate-950 font-sans selection:bg-emerald-700 selection:text-white"
+      >
         {children}
       </body>
     </html>

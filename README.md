@@ -1,38 +1,19 @@
-# Hello World — Next.js & TypeScript for GitHub Pages
+# Land Price Calculator
 
-A clean Next.js 15 (App Router) and TypeScript Hello World website preconfigured for static export (`./out`) and automated GitHub Pages deployment via GitHub Actions.
+A simple, mobile-first **Land Price Calculator** built with Next.js, TypeScript, and Tailwind CSS, preconfigured for static export and automatic GitHub Pages deployment.
 
-## Local Development
+## Features
+
+- **Set Base Land Rate**: Default base price of `50,00,000` (50 Lakh), with a slider from `50 Lakh` to `100 Lakh` in `50,000` intervals for a default `1,350 sq ft` base area, plus a large **Update Base Rate** button.
+- **Custom Land Area Estimator**: Slider from `500 sq ft` to `5,000 sq ft` in `10 sq ft` intervals, quick-select plot sizes, large `+`/`-` touch steppers, and one-tap quote copy.
+- **Mobile-First Ergonomics**: Large touch inputs, oversized slider thumbs, and automatic local persistence of your saved base rate.
+
+## Development & Static Export
 
 ```bash
 npm install
 npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## Static Build
-
-```bash
 npm run build
 ```
 
-This generates the static site in `./out` ready for static hosting.
-
-## Publish & Deploy to GitHub Pages
-
-1. Create a new repository on GitHub (for example, `hello-world-nextjs`).
-2. Push this project to the `main` branch:
-
-```bash
-git init
-git add .
-git commit -m "Initial Next.js Hello World site"
-git branch -M main
-git remote add origin https://github.com/frz6354/<your-repo>.git
-git push -u origin main
-```
-
-3. In your GitHub repository, go to **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-5. The included workflow (`.github/workflows/deploy.yml`) will automatically build and deploy your site to `https://frz6354.github.io/<your-repo>/` (or `https://frz6354.github.io/` for a root user site).
+Pushing to `main` automatically deploys the static export (`./out`) to GitHub Pages via `.github/workflows/deploy.yml`.
